@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>renv.lock visualizer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/vis-network@9.1.9/dist/vis-network.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/vis-network@9.1.9/styles/vis-network.min.css"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <h1>renv.lock Visualizer</h1>
+
+      <form id="upload-form" class="upload-form">
+        <input id="file-input" type="file" accept=".lock" required />
+        <button type="submit">Upload and Build Graphs</button>
+      </form>
+
+      <p id="status" class="status">Upload a `renv.lock` file to start.</p>
+
+      <section class="find-bar" id="find-bar" hidden>
+        <label for="find-input">Find</label>
+        <input id="find-input" type="text" placeholder="Type package name" />
+        <button type="button" id="clear-find">Clear</button>
+        <span id="find-result" class="find-result"></span>
+      </section>
+
+      <section class="tabs" id="tabs" hidden>
+        <button type="button" class="tab active" data-tab="depends">Dependencies</button>
+        <button type="button" class="tab" data-tab="imports">Imports</button>
+        <button type="button" class="tab" data-tab="suggests">Suggested</button>
+        <button type="button" class="tab" data-tab="linkingto">LinkingTo</button>
+        <button type="button" class="tab" data-tab="main-packages">Main Packages</button>
+      </section>
+
+      <section class="graph-wrapper" id="graph-wrapper" hidden>
+        <div id="graph"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

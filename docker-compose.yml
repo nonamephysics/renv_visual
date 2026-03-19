@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: renv-backend
+    ports:
+      - "8000:8000"
+
+  ui:
+    build:
+      context: ./frontend
+    container_name: renv-ui
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
